@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibePlayer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <h1 class="logo">VibePlayer</h1>
+  </header>
+
+  <!-- ── 3-COLUMN GRID ── -->
+  <div class="grid">
+
+    <!-- LEFT: Playlists -->
+    <aside class="panel sidebar" id="sidebar">
+      <div class="panel-head">
+        <svg class="head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+        <span class="panel-title">Playlists</span>
+      </div>
+      <div class="playlist-list" id="playlistList"></div>
+    </aside>
+
+    <!-- CENTER: Now Playing -->
+    <section class="panel center-panel">
+
+      <!-- Album Art -->
+      <div class="art-wrap">
+        <div class="art-glow"  id="artGlow"></div>
+        <div class="art-box"   id="artBox">
+          <div class="art-shine"></div>
+        </div>
+      </div>
+
+      <!-- Song Meta -->
+      <div class="song-meta" id="songMeta">
+        <h2 class="song-title"  id="songTitle">Select a Song</h2>
+        <p  class="song-artist" id="songArtist">—</p>
+        <p  class="song-album"  id="songAlbum">—</p>
+      </div>
+
+      <!-- Seek Bar -->
+      <div class="seek-section">
+        <div class="seek-wrap" id="seekWrap">
+          <div class="seek-hover" id="seekHover"></div>
+          <div class="seek-fill"  id="seekFill"></div>
+          <div class="seek-thumb" id="seekThumb"></div>
+        </div>
+        <div class="seek-times">
+          <span id="timeCurrent">0:00</span>
+          <span id="timeTotal">0:00</span>
+        </div>
+      </div>
+
+      <!-- Controls Row -->
+      <div class="controls-row">
+        <!-- Shuffle -->
+        <button class="ctl-btn mode-btn" id="btnShuffle" aria-label="Shuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+          </svg>
+        </button>
+        <!-- Prev -->
+        <button class="ctl-btn nav-btn" id="btnPrev" aria-label="Previous">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>
+          </svg>
+        </button>
+        <!-- Play/Pause -->
+        <button class="ctl-btn play-btn" id="btnPlay" aria-label="Play">
+          <svg class="ico-play" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg class="ico-pause d-none" viewBox="0 0 24 24" fill="white"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <!-- Next -->
+        <button class="ctl-btn nav-btn" id="btnNext" aria-label="Next">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+          </svg>
+        </button>
+        <!-- Repeat -->
+        <button class="ctl-btn mode-btn" id="btnRepeat" aria-label="Repeat">
+          <svg class="ico-repeat-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+          <svg class="ico-repeat-one d-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            <text x="10.5" y="13.5" font-size="6.5" fill="currentColor" stroke="none" font-weight="700" font-family="sans-serif">1</text>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Volume Row -->
+      <div class="volume-row">
+        <button class="ctl-btn mute-btn" id="btnMute" aria-label="Mute">
+          <svg class="ico-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <svg class="ico-muted d-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <div class="vol-track" id="volTrack">
+          <div class="vol-fill"  id="volFill"></div>
+          <div class="vol-thumb" id="volThumb"></div>
+          <input class="vol-input" type="range" id="volSlider" min="0" max="100" value="75" aria-label="Volume"/>
+        </div>
+        <span class="vol-pct" id="volPct">75</span>
+      </div>
+
+    </section>
+
+    <!-- RIGHT: Queue -->
+    <aside class="panel queue-panel" id="queuePanel">
+      <div class="panel-head">
+        <span class="panel-title">Queue</span>
+      </div>
+      <div class="queue-list" id="queueList"></div>
+    </aside>
+
+  </div><!-- /.grid -->
+</div><!-- /.app -->
+
+<script src="script.js"></script>
+</body>
+</html>
